@@ -2,7 +2,8 @@ import { CircleChevronRight, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { fetchDragonBall } from '../command/PostSlice';
+import { searchResults } from '../command/PostSlice';
+import Preloader from './Preloader';
 
 const SearchPosts = ({ isOpen, setIsOpen }) => {
 
@@ -11,13 +12,13 @@ const SearchPosts = ({ isOpen, setIsOpen }) => {
     const [ query, setQuery ] = useState('');
     const [ foundCharacter, setFoundCharacter ] = useState([]);
 
-    const character = useSelector((state)=> state.DragonBallReducer.data);
+    const character = useSelector((state)=> state.DragonBallReducer.result);
     const status = useSelector((state)=> state.DragonBallReducer.status);
     const error = useSelector((state)=> state.DragonBallReducer.error);
 
     useEffect(()=> {
         if (isOpen && !character?.items) {
-            dispatch(fetchDragonBall());
+            dispatch(searchResults(1, 58));
         }
     }, [dispatch, isOpen, character]);
 
@@ -37,12 +38,11 @@ const SearchPosts = ({ isOpen, setIsOpen }) => {
     }, [character, query]);
     
     const handleClose = ()=> {
-        e.preventDefault();
         setQuery('');
         setIsOpen(false);
     };
 
-    if (status === 'loading') return <div className="text-center py-10">loading!..</div>;
+    if (status === 'loading') return <Preloader />;
 
     if (status === 'failed') return <div className="text-center py-10 text-red-500">error: {error}</div>;
     
@@ -78,7 +78,7 @@ const SearchPosts = ({ isOpen, setIsOpen }) => {
                             </form>
 
                             {/* Search results */}
-                            <div className='mt-5'>
+                            <div className='mt-5 h-[80%] overflow-y-auto pr-2'>
                                 {
                                     query.trim().length > 0
                                     ? (

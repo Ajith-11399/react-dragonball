@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import { getOneDragonBall } from '../command/PostSlice';
 import { CircleArrowLeft, CircleChevronRight } from 'lucide-react';
+import Preloader from '../components/Preloader';
 
 
 const OneDragonBall = () => {
@@ -56,7 +57,7 @@ const OneDragonBall = () => {
 
     const wallColor = getWallColor(detail.race);
 
-    if (status === 'loading') return <div className="text-center py-10">loading!..</div>;
+    if (status === 'loading') return <Preloader />;
 
     if (status === 'failed') return <div className="text-center py-10 text-red-500">error: {error}</div>;
 
@@ -169,32 +170,40 @@ const OneDragonBall = () => {
             
                 <div className='flex flex-col items-center gap-10 mb-10'>
 
-                    <p className="text-4xl font-bold text-center text-gray-800 mt-4">
-                        Transformations
-                    </p>
-
-                    <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 justify-center'>
-                        {
-                            detail.transformations?.map((mode)=> {
-                                const wallColor = getWallColor(mode.race);
-                                return (
-                                <div key={mode.id} className={`relative overflow-hidden rounded-xl shadow-xl bg-linear-to-b ${wallColor} to-white transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl group`}>
-                                    <div className='flex items-center justify-center'>
-                                        <img src={mode.image} className='w-full h-80 p-5 object-scale-down' alt={mode.name} />
-                                    </div>
-                                    <div className='w-full absolute flex items-center justify-between bottom-0 left-0 bg-linear-to-t from-white via-white to-transparent p-4'>
-                                        <div>
-                                            <p className='text-2xl font-bold'>{mode.name}</p>
-                                            <p className='text-base'>Ki - Power: {mode.ki}</p>
-                                        </div>
-                                    </div>
+                    {
+                        detail.transformations?.length > 0
+                        ?   
+                            <>
+                                <p className="text-4xl font-bold text-center text-gray-800 mt-4">
+                                    Transformations
+                                </p>
+                                <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 justify-center'>
+                                    {
+                                        detail.transformations?.map((mode)=> {
+                                            const wallColor = getWallColor(mode.race);
+                                            return (
+                                            <div key={mode.id} className={`relative overflow-hidden rounded-xl shadow-xl bg-linear-to-b ${wallColor} to-white transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl group`}>
+                                                <div className='flex items-center justify-center'>
+                                                    <img src={mode.image} className='w-full h-80 p-5 object-scale-down' alt={mode.name} />
+                                                </div>
+                                                <div className='w-full absolute flex items-center justify-between bottom-0 left-0 bg-linear-to-t from-white via-white to-transparent p-4'>
+                                                    <div>
+                                                        <p className='text-2xl font-bold'>{mode.name}</p>
+                                                        <p className='text-base'>Ki - Power: {mode.ki}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )})
+                                    }
                                 </div>
-                            )})
-                        }
-                    </div>
+
+                            </>
+                        :   <></>
+                    }
+                    
 
                     {/* Back Button */}
-                    <Link to="/" className={`mt-8 flex items-center gap-2 px-6 py-2 bg-linear-to-r ${wallColor} to-white text-white rounded-lg shadow-2xl hover:bg-orange-600 transition-all`}>
+                    <Link to="/" className={`mt-8 flex items-center gap-2 px-6 py-2 bg-linear-to-r ${wallColor} to-black text-white rounded-lg shadow-2xl hover:bg-orange-600 transition-all`}>
                         <CircleArrowLeft size={17} /> Go back
                     </Link>
 

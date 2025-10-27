@@ -4,6 +4,7 @@ import { fetchDragonBall } from '../command/PostSlice';
 import Pagination from '../components/Pagination';
 import CharacterCard from '../components/CharacterCard';
 import SectionTitle from '../components/SectionTitle';
+import Preloader from '../components/Preloader';
 
 
 const Home = () => {
@@ -24,14 +25,7 @@ const Home = () => {
         dispatch(fetchDragonBall(currentPage, 12));
     }, [dispatch, currentPage]);
 
-    const paginate = (page)=> {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
-            window.scrollTo(0, 0);
-        };
-    };
-
-    if (status === 'loading') return <div className="text-center py-10">loading!..</div>;
+    if (status === 'loading') return <Preloader />;
 
     if (status === 'failed') return <div className="text-center py-10 text-red-500">error: {error}</div>;
 
@@ -50,7 +44,11 @@ const Home = () => {
                     <CharacterCard data={characters} />
 
                     {/* Pagination */}
-                    <Pagination currentPage={currentPage} totalPages={totalPages} paginate={paginate} />
+                    <Pagination 
+                        currentPage={currentPage} 
+                        setCurrentPage={setCurrentPage} 
+                        totalPages={totalPages}
+                    />
 
                 </div>
             </section>
